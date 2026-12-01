@@ -527,36 +527,36 @@ APP_CSS = """
 [data-testid="stHeader"] { background: transparent; }
 .block-container { padding-top: 2.2rem; max-width: 1400px; }
 
-/* ---------- header banner with the step tracker ---------- */
-.hero { position: relative; overflow: hidden; border-radius: 24px; padding: 26px 30px 22px;
-        margin-bottom: 18px; color: #fff;
-        background: linear-gradient(120deg, #0b2e1f 0%, #1f7a4d 45%, #6aa121 100%);
-        box-shadow: 0 22px 45px -22px rgba(31, 122, 77, .75); }
-.hero::before, .hero::after { content: ""; position: absolute; border-radius: 50%; }
-.hero::before { width: 300px; height: 300px; right: -80px; top: -120px;
-                background: radial-gradient(circle, rgba(255,255,255,.28), rgba(255,255,255,0) 70%); }
-.hero::after { width: 220px; height: 220px; left: 38%; bottom: -150px;
-               background: radial-gradient(circle, rgba(181, 229, 80,.35), rgba(181, 229, 80,0) 70%); }
-.hero-top { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
-            position: relative; z-index: 1; }
-.hero-title { font-size: 2.1rem; font-weight: 700; letter-spacing: -.01em; line-height: 1.15; }
-.hero-sub { color: rgba(255,255,255,.85); margin: 6px 0 18px; font-size: 1.02rem; }
+/* ---------- header: flat sage panel on graph paper with the step tracker ---------- */
+.hero { border-radius: 14px; padding: 22px 26px 18px; margin-bottom: 18px; color: #143d2b;
+        border: 1px solid #c9dbc9; border-left: 6px solid #2f6b4f;
+        background-color: #e6efe4;
+        background-image:
+            linear-gradient(rgba(47, 107, 79, .13) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(47, 107, 79, .13) 1px, transparent 1px),
+            linear-gradient(rgba(47, 107, 79, .06) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(47, 107, 79, .06) 1px, transparent 1px);
+        background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px; }
+.hero-top { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.hero-title { display: flex; align-items: center; gap: 12px; font-size: 2rem; font-weight: 700;
+              letter-spacing: -.01em; line-height: 1.15; color: #143d2b; }
+.hero-title svg { flex: none; }
+.hero-sub { color: #4a6b58; margin: 6px 0 16px; font-size: 1rem; }
 .hero-stats { display: flex; gap: 8px; flex-wrap: wrap; align-items: flex-start; }
-.pill { background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.28);
-        padding: 6px 13px; border-radius: 999px; font-size: .85rem; font-weight: 600;
-        backdrop-filter: blur(4px); }
-.steps { display: flex; gap: 10px; flex-wrap: wrap; position: relative; z-index: 1; }
-.step { display: flex; align-items: center; gap: 8px; padding: 6px 15px 6px 6px;
-        border-radius: 999px; font-weight: 600; font-size: .88rem;
-        background: rgba(255,255,255,.10); color: rgba(255,255,255,.72);
-        border: 1px solid rgba(255,255,255,.18); }
-.step .num { width: 26px; height: 26px; border-radius: 50%; display: inline-flex;
+.pill { background: #fff; border: 1px solid #c9dbc9; color: #2f6b4f; padding: 5px 11px;
+        border-radius: 6px; font-size: .84rem; font-weight: 600;
+        font-variant-numeric: tabular-nums; }
+.steps { display: flex; gap: 8px; flex-wrap: wrap; }
+.step { display: flex; align-items: center; gap: 8px; padding: 5px 13px 5px 5px;
+        border-radius: 8px; font-weight: 600; font-size: .88rem; color: #6b8577;
+        background: #fff; border: 1px solid #c9dbc9; }
+.step .num { width: 24px; height: 24px; border-radius: 5px; display: inline-flex;
              align-items: center; justify-content: center; font-size: .8rem;
-             background: rgba(255,255,255,.18); }
-.step.done { color: #fff; }
-.step.done .num { background: #b5e550; color: #10261b; }
-.step.current { background: #fff; color: #17472f; box-shadow: 0 8px 20px -8px rgba(0,0,0,.45); }
-.step.current .num { background: linear-gradient(135deg, #2a8f5c, #6aa121); color: #fff; }
+             background: #edf3ec; color: #6b8577; }
+.step.done { color: #2f6b4f; }
+.step.done .num { background: #d7e8d5; color: #2f6b4f; }
+.step.current { background: #2f6b4f; color: #fff; border-color: #2f6b4f; }
+.step.current .num { background: #fff; color: #2f6b4f; }
 
 /* ---------- white cards ---------- */
 [class*="st-key-card_"] { background: #fff; border: 1px solid #e1ece4; border-radius: 20px;
@@ -655,7 +655,7 @@ button[data-baseweb="tab"][aria-selected="true"] p { color: #fff; }
 
 
 def hero_html(step, stats=()):
-    """Gradient header with the title, a few live numbers and the 4 steps."""
+    """Header with the title, a few live numbers and the 4 steps."""
     chips = []
     for number, name in enumerate(STEPS, start=1):
         state = "done" if number < step else "current" if number == step else ""
@@ -663,7 +663,7 @@ def hero_html(step, stats=()):
         chips.append(f"<div class='step {state}'><span class='num'>{mark}</span>{name}</div>")
     pills = "".join(f"<span class='pill'>{html.escape(p)}</span>" for p in stats)
     return ("<div class='hero'><div class='hero-top'><div>"
-            "<div class='hero-title'><span style='margin-right:10px'>📈</span>Plot Digitizer</div>"
+            "<div class='hero-title'><svg width='34' height='34' viewBox='0 0 34 34' aria-hidden='true'><rect x='1' y='1' width='32' height='32' rx='7' fill='#2f6b4f'/><path d='M8 25V9M8 25h18' stroke='#e6efe4' stroke-width='2' stroke-linecap='round' fill='none'/><path d='M11 21l5-5 4 3 6-8' stroke='#c8e07a' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' fill='none'/></svg>Plot Digitizer</div>"
             "<div class='hero-sub'>Turn a picture of a graph back into numbers.</div></div>"
             f"<div class='hero-stats'>{pills}</div></div>"
             f"<div class='steps'>{''.join(chips)}</div></div>")
@@ -700,7 +700,13 @@ hero_slot = st.empty()                         # filled in once the step is know
 
 # ---- Sidebar: image and axis settings ------------------------------------
 with st.sidebar:
-    st.markdown("<div class='side-brand'><span style='margin-right:8px'>📈</span>Plot Digitizer"
+    st.markdown("<div class='side-brand'><svg width='22' height='22' viewBox='0 0 34 34' "
+                "style='vertical-align:-4px;margin-right:8px' aria-hidden='true'>"
+                "<rect x='1' y='1' width='32' height='32' rx='7' fill='#e6efe4'/>"
+                "<path d='M8 25V9M8 25h18' stroke='#2f6b4f' stroke-width='2.4' "
+                "stroke-linecap='round' fill='none'/><path d='M11 21l5-5 4 3 6-8' "
+                "stroke='#2f6b4f' stroke-width='2.8' stroke-linecap='round' "
+                "stroke-linejoin='round' fill='none'/></svg>Plot Digitizer"
                 "<small>NE 111 project</small></div>",
                 unsafe_allow_html=True)
     side_title(1, "Upload your graph")
@@ -854,10 +860,10 @@ with image_col, st.container(key="card_image"):
 # ---- Header: which step are we on, plus a few live numbers -----------------
 total_points = sum(len(d["points"]) for d in ss.datasets)
 step = 2 if calibration is None else 4 if total_points else 3
-stats = [f"🗂️ {len(ss.datasets)} dataset{'s' if len(ss.datasets) != 1 else ''}",
-         f"📍 {total_points} point{'s' if total_points != 1 else ''}"]
+stats = [f"{len(ss.datasets)} dataset{'s' if len(ss.datasets) != 1 else ''}",
+         f"{total_points} point{'s' if total_points != 1 else ''}"]
 if calibration is not None:
-    stats.append(f"📐 tilt {round(calibration['tilt'], 1) or 0.0:.1f}°")   # no "-0.0"
+    stats.append(f"Tilt {round(calibration['tilt'], 1) or 0.0:.1f}°")   # no "-0.0"
 hero_slot.markdown(hero_html(step, stats), unsafe_allow_html=True)
 
 csv_text = make_csv(ss.datasets, calibration, x_label, y_label) if calibration else ""
