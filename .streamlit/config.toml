@@ -1,18 +1,18 @@
-# Colour theme (forest green + lime) for the Plot Digitizer (Streamlit reads this automatically,
-# both locally and on Streamlit Community Cloud).
+# Colour theme for the Plot Digitizer: dark green with a lime accent.
+# Streamlit reads this automatically, both locally and on Streamlit Community Cloud.
 [theme]
-base = "light"
-primaryColor = "#1f7a4d"
-backgroundColor = "#f4f7f2"
-secondaryBackgroundColor = "#e4f1e7"
-textColor = "#10261b"
-borderColor = "#cde3d3"
+base = "dark"
+primaryColor = "#c5f23a"
+backgroundColor = "#0a120e"
+secondaryBackgroundColor = "#15241c"
+textColor = "#e6efe9"
+borderColor = "#22362b"
 font = "IBM Plex Sans:https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
 baseRadius = "0.75rem"
-buttonRadius = "full"
+buttonRadius = "0.7rem"
 
 [theme.sidebar]
-backgroundColor = "#10261b"
-secondaryBackgroundColor = "#1d4a35"
-textColor = "#eaf6ee"
-primaryColor = "#b5e550"
+backgroundColor = "#0c1611"
+secondaryBackgroundColor = "#15241c"
+textColor = "#e6efe9"
+primaryColor = "#c5f23a"
