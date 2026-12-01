@@ -3,7 +3,7 @@
 NE 111 term project: a single-page Streamlit web app that extracts x-y data
 from a picture of a graph (for example, a scan of an old paper or textbook).
 
-**Live app:** _paste your Streamlit Community Cloud link here_
+**Live app:** https://ne111-nilaay-pythonplot-digitizer.streamlit.app/
 
 ## Features
 
